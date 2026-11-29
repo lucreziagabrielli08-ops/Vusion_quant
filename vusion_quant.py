@@ -12,6 +12,7 @@ TICKER = "VU.PA"
 INDEX = "PX1GR"       # CAC 40 Gross Total Return (dividends reinvested). Fallback: "^FCHI" (price-only CAC 40)
 YEARS = 3
 DAYS_PER_YEAR = 252
+RF_ANNUAL = 0.0284    # risk-free rate: German 3-month Bubill, secondary-market yield, 27 Nov 2026
 
 
 def get_prices(ticker, years):
@@ -52,6 +53,12 @@ def analyse(stock, index):
     years = len(r) / DAYS_PER_YEAR
     annual_return = (1 + total) ** (1 / years) - 1
 
+    # Sharpe ratio: average daily return ABOVE the risk-free rate, per unit of risk, annualised.
+    # Uses the arithmetic mean of excess returns (the standard definition).
+    rf_daily = (1 + RF_ANNUAL) ** (1 / DAYS_PER_YEAR) - 1
+    excess = r - rf_daily
+    sharpe = excess.mean() / np.std(excess, ddof=1) * np.sqrt(DAYS_PER_YEAR)
+
     # Beta: how much the stock moves per 1% move in the market
     beta = np.cov(r, m)[0, 1] / np.var(m, ddof=1)
     corr = np.corrcoef(r, m)[0, 1]
@@ -70,7 +77,7 @@ def analyse(stock, index):
         "Annual return (compounded)": f"{annual_return:.1%}",
         "Annual volatility": f"{vol_annual:.1%}",
         "Volatility, last 30 days": f"{vol_30d:.1%}",
-        "Return / volatility": f"{annual_return / vol_annual:.2f}",
+        f"Sharpe ratio (rf {RF_ANNUAL:.2%})": f"{sharpe:.2f}",
         "Max drawdown": f"{max_drawdown(stock):.1%}",
         "Beta vs CAC 40": f"{beta:.2f}",
         "Correlation vs CAC 40": f"{corr:.2f}",

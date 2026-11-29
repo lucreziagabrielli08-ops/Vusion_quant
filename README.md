@@ -11,7 +11,7 @@ Built in Python with NumPy as a personal project stemmed from a team equity pitc
 | Total / annual return | How much the stock made, compounded and expressed per year |
 | Annual volatility | How much the daily returns swing, scaled to a year (×√252) |
 | Volatility, last 30 days | Whether the stock is currently calmer or wilder than usual |
-| Return / volatility | Return per unit of risk (a Sharpe-style ratio, without a risk-free rate) |
+| Sharpe ratio | Return earned **above a risk-free investment**, per unit of risk |
 | Max drawdown | The worst fall from a previous peak |
 | Beta vs CAC 40 | How much the stock moves for a 1% move in the market |
 | Correlation vs CAC 40 | How closely it follows the market (−1 to 1) |
@@ -28,7 +28,7 @@ Built in Python with NumPy as a personal project stemmed from a team equity pitc
 | Annual return (compounded) | |
 | Annual volatility | |
 | Volatility, last 30 days | |
-| Return / volatility | |
+| Sharpe ratio (rf 2.84%) | |
 | Max drawdown | |
 | Beta vs CAC 40 | |
 | Correlation vs CAC 40 | |
@@ -45,12 +45,13 @@ Built in Python with NumPy as a personal project stemmed from a team equity pitc
 - **Benchmark:** the CAC 40 *Gross Total Return* index, which also includes reinvested dividends. Comparing like with like avoids flattering the stock against a price-only index.
 - **Alignment:** the stock and index are matched **by date**, keeping only days when both traded. Each stock return is then compared with the index return from the same day.
 - **Returns:** simple daily returns, `P_t / P_{t-1} − 1`. Annual return is the compounded (geometric) average.
+- **Sharpe ratio:** `mean(r − r_f) / std(r − r_f) × √252`, using daily excess returns over a **German 3-month Bubill** yield of 2.84% (secondary-market close, 27 Nov 2026), converted to a daily rate. A short-dated bill is used rather than the 10-year Bund, because the Sharpe ratio needs a short-horizon riskless return, and longer bonds carry interest-rate risk and a term premium.
 - **Beta:** `Cov(r_stock, r_index) / Var(r_index)`, using sample (ddof=1) estimates.
 
 ## Limitations
 
 - Three years is a short window, and beta estimated from one period can shift a lot in the next.
-- Return / volatility ignores the risk-free rate, so it isn't a true Sharpe ratio.
+- The risk-free rate is held constant at today's level, but euro rates moved a lot over the 3 years (the ECB deposit rate went from 4% down to 2% and back up to 2.5%). Using the daily €STR or Bubill series instead would be more precise.
 - Annualising volatility with √252 assumes daily returns are independent, which fat tails and volatility clustering break.
 - The results are historical and descriptive. They are not a forecast or investment advice.
 
