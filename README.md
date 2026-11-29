@@ -73,6 +73,10 @@ Over 3- and 5-year windows of daily data up to 27 Nov 2026.
 - Annualising volatility with √252 assumes daily returns are independent, which fat tails and volatility clustering break.
 - The results are historical and descriptive. They are not a forecast or investment advice.
 
+## Open questions
+- **Do extreme company-specific moves revert or drift?** Vusion fell 58.3% on 23 June 2023 after a short-seller report, then rebounded about 34% within two weeks. Earlier research on US stocks (Chan, 2003) found that moves without news tend to reverse while moves with news tend to drift. Does that split hold for European small- and mid-caps in 2015–2026, and do short-seller attacks behave like overreactions?
+- **Do disclosed short positions predict returns and crash risk?** Both of Vusion's major drawdowns coincided with heavy short-selling. EU rules require large net short positions to be published, which allows a test using only information that was public at the time.
+
 ## How to run
 
 ```bash
