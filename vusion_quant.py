@@ -1,21 +1,35 @@
 """
-Quant profile of Vusion (Euronext Paris: VU.PA) vs the CAC 40 Total Gross Product index.
+Quant profile of Vusion (Euronext Paris: VU.PA) vs the CAC 40 Gross Total Return index.
 
-Setup (once, in a terminal):   pip install yfinance numpy
+Setup (once, in a terminal):   pip install -r requirements.txt
 Run:                           python vusion_quant.py
 """
 import numpy as np
+import pandas as pd
 import yfinance as yf
 
 TICKER = "VU.PA"
-INDEX = "PX1GR"       
+INDEX = "PX1GR"       # CAC 40 Gross Total Return (dividends reinvested). Fallback: "^FCHI" (price-only CAC 40)
 YEARS = 3
 DAYS_PER_YEAR = 252
 
 
 def get_prices(ticker, years):
+    """Dividend-adjusted daily closing prices, as a pandas Series indexed by date."""
     data = yf.download(ticker, period=f"{years}y", auto_adjust=True, progress=False)
-    return data["Close"].to_numpy().flatten()   # pandas -> plain numpy array
+    if data.empty:
+        raise ValueError(f"No data returned for '{ticker}'. Check the ticker on Yahoo Finance.")
+    close = data["Close"]
+    if isinstance(close, pd.DataFrame):      # newer yfinance returns one column per ticker
+        close = close.iloc[:, 0]
+    return close.dropna()
+
+
+def align(stock, index):
+    """Keep only the dates where BOTH series have a price, so each day's stock return
+    is compared with the index return from the same day."""
+    both = pd.concat([stock, index], axis=1, join="inner").dropna()
+    return both.iloc[:, 0].to_numpy(), both.iloc[:, 1].to_numpy()
 
 
 def max_drawdown(prices):
@@ -43,7 +57,8 @@ def analyse(stock, index):
     corr = np.corrcoef(r, m)[0, 1]
 
     # Tails: skew (lopsidedness) and excess kurtosis (fat tails; normal = 0)
-    z = (r - r.mean()) / r.std()
+    # ddof=0 on purpose: these are the standard moment definitions
+    z = (r - r.mean()) / np.std(r, ddof=0)
     skew = np.mean(z**3)
     kurt = np.mean(z**4) - 3
 
@@ -67,11 +82,9 @@ def analyse(stock, index):
 
 
 if __name__ == "__main__":
-    stock = get_prices(TICKER, YEARS)
-    index = get_prices(INDEX, YEARS)
-    n = min(len(stock), len(index))      # keep both series the same length
-    results = analyse(stock[-n:], index[-n:])
+    stock, index = align(get_prices(TICKER, YEARS), get_prices(INDEX, YEARS))
+    results = analyse(stock, index)
 
-    print(f"\n{TICKER} — last {YEARS} years ({n} trading days)\n")
+    print(f"\n{TICKER} vs {INDEX} — last {YEARS} years ({len(stock)} common trading days)\n")
     for name, value in results.items():
         print(f"{name:<28}{value:>10}")
