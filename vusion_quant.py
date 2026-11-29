@@ -64,7 +64,7 @@ def analyse(stock, index):
     corr = np.corrcoef(r, m)[0, 1]
 
     # Tails: skew (lopsidedness) and excess kurtosis (fat tails; normal = 0)
-    # ddof=0 on purpose: these are the standard moment definitions
+    # ddof=0 on purpose: these are the standard definitions
     z = (r - r.mean()) / np.std(r, ddof=0)
     skew = np.mean(z**3)
     kurt = np.mean(z**4) - 3
