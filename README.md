@@ -51,7 +51,7 @@ Built in Python with NumPy as a personal project stemmed from a team equity pitc
 ## Limitations
 
 - Three years is a short window, and beta estimated from one period can shift a lot in the next.
-- The risk-free rate is held constant at today's level, but euro rates moved a lot over the 3 years (the ECB deposit rate went from 4% down to 2% and back up to 2.5%). Using the daily €STR or Bubill series instead would be more precise.
+- The risk-free rate is a single snapshot: the 3-month Bubill yield on 27 Nov 2026 (2.84%), held constant across all three years. Euro short-term rates moved a lot over that period (the ECB deposit rate fell from 4% to 2% between June 2024 and June 2025, then rose to 2.5% by September 2026). Subtracting each day's own Bubill yield (or the daily €STR) would be more accurate. Because rates were higher than 2.84% for much of 2024, the reported Sharpe ratio is likely slightly overstated.
 - Annualising volatility with √252 assumes daily returns are independent, which fat tails and volatility clustering break.
 - The results are historical and descriptive. They are not a forecast or investment advice.
 
