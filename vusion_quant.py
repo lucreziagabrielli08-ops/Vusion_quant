@@ -45,7 +45,7 @@ def analyse(stock, index):
     m = index[1:] / index[:-1] - 1
 
     # Volatility: daily std, scaled to a year by sqrt(252)
-    vol_daily = np.std(r, ddof=1)
+    vol_daily = np.std(r, ddof=1)   # the mean is calculated on the sample, average divudung by 1/(n-1) to correct the std
     vol_annual = vol_daily * np.sqrt(DAYS_PER_YEAR)
 
     # Return: compounded, then per year (geometric mean)
