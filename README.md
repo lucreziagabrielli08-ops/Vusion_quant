@@ -37,7 +37,7 @@ Daily data, 767 common trading days (about 3 years to 27 Nov 2026).
 | Skew | 1.16 |
 | Excess kurtosis | 7.9 |
 
-*Data: Yahoo Finance via `yfinance`, run on 29 November 2026.*
+*Data: Yahoo Finance via `yfinance`, daily closes up to 27 November 2026.*
 
 ## Method
 
