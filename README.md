@@ -18,27 +18,6 @@ Built in Python with NumPy as a personal project stemmed from a team equity pitc
 | Worst / best day | The single largest daily moves |
 | Skew, excess kurtosis | Whether the returns are lopsided and fat-tailed compared with a normal distribution |
 
-## Results
-
-Daily data, 767 common trading days (about 3 years to 27 Nov 2026).
-
-| Metric | Vusion |
-|---|---|
-| Total return | 66.4% |
-| Annual return (compounded) | 18.2% |
-| Annual volatility | 50.3% |
-| Volatility, last 30 days | 53.0% |
-| Sharpe ratio (rf 2.84%) | 0.52 |
-| Max drawdown | −63.2% |
-| Beta vs CAC 40 | 0.82 |
-| Correlation vs CAC 40 | 0.23 |
-| Worst day | −12.0% |
-| Best day | +24.0% |
-| Skew | 1.16 |
-| Excess kurtosis | 7.9 |
-
-*Data: Yahoo Finance via `yfinance`, daily closes up to 27 November 2026.*
-
 ## Method
 
 - **Prices:** daily closes adjusted for dividends and splits (`auto_adjust=True`), so returns include dividends.
@@ -48,9 +27,47 @@ Daily data, 767 common trading days (about 3 years to 27 Nov 2026).
 - **Sharpe ratio:** `mean(r − r_f) / std(r − r_f) × √252`, using daily excess returns over a **German 3-month Bubill** yield of 2.84% (secondary-market close, 27 Nov 2026), converted to a daily rate. A short-dated bill is used rather than the 10-year Bund, because the Sharpe ratio needs a short-horizon riskless return, and longer bonds carry interest-rate risk and a term premium.
 - **Beta:** `Cov(r_stock, r_index) / Var(r_index)`, using sample (ddof=1) estimates.
 
+### Results compared over two windows
+
+Over 3- and 5-year windows of daily data up to 27 Nov 2026.
+
+| Metric | 3 years | 5 years |
+|---|---|---|
+| Total return | 66.4% | 131.9% |
+| Annual return (compounded) | 18.2% | 18.0% |
+| Annual volatility | 50.3% | 59.9% |
+| Volatility, last 30 days | 53.0% | 53% |
+| Sharpe ratio (rf 2.84%) | 0.52 | 0.56 |
+| Max drawdown | −63.2% | -63.2 |
+| Beta vs CAC 40 | 0.82 | 0.84 |
+| Correlation vs CAC 40 | 0.23 | 0.23 |
+| Worst day | −12.0% | -58.3% |
+| Best day | +24.0% | +33.9% |
+| Skew | 1.16 | -1.27 |
+| Excess kurtosis | 7.9 | 55.52 |
+
+*Data: Yahoo Finance via `yfinance`, daily closes up to 27 November 2026.*
+
+## Key findings
+
+- **High volatility, low beta.** Vusion's volatility is 50–60% a year, yet its beta to the CAC 40 is about 0.8 in both windows. With a correlation of 0.23, the market explains only about 5% of its daily variance (ρ²): almost all of its risk is company-specific.
+- **Beta is lower than the pitch assumed.** Our pitch valuation used a beta of 1.2. Every estimate checked here is well below that:
+
+  | Source | Beta |
+  |---|---|
+  | Yahoo Finance (raw) | 0.67 |
+  | Bloomberg (Blume-adjusted: 0.67 × raw + 0.33) | 0.78 |
+  | This script, 3 years of daily data | 0.82 |
+  | This script, 5 years of daily data | 0.84 |
+
+Bloomberg's 0.78 is consistent with a raw beta of 0.67 after the Blume adjustment. The 1.2 therefore appears conservative: in WACC a higher beta means a higher cost of equity and a lower valuation.
+- **One day can rewrite the tail statistics.** The 5-year window includes 23 June 2023, when the stock fell 58.3% after a short-seller report. That single day lifts excess kurtosis from 7.9 to 55.5 and flips skew from +1.16 to −1.27, while beta barely moves (0.82 → 0.84). The fat tails are clear in both windows, but the sign and size of skew and kurtosis depend on a handful of extreme days.
+- **Severe drawdowns recur.** The stock compounded about 18% a year in both windows, but fell 63% from an all-time high in June 2025 to €99.95 on 30 March 2026, a fall that coincided with heavy short-seller positioning, analyst target cuts, and concerns over US rollout timing and tariffs. It had also fallen about 60% in 2023. Two falls of this size in three years suggest they are a feature of the stock, not a one-off.
+- **The Sharpe ratio is not statistically significant.** 0.52 over 3 years and 0.56 over 5, but with standard errors of about 0.61 and 0.48, neither window can separate a genuine risk premium from luck.
+
 ## Limitations
 
-- Three years is a short window, and beta estimated from one period can shift a lot in the next.
+- Three and five years are a short windows, and statistics that depend on extreme days (skew, kurtosis, max drawdown) change sharply with the period chosen.
 - The risk-free rate is a single snapshot: the 3-month Bubill yield on 27 Nov 2026 (2.84%), held constant across all three years. Euro short-term rates moved a lot over that period (the ECB deposit rate fell from 4% to 2% between June 2024 and June 2025, then rose to 2.5% by September 2026). Subtracting each day's own Bubill yield (or the daily €STR) would be more accurate. Because rates were higher than 2.84% for much of 2024, the reported Sharpe ratio is likely slightly overstated.
 - The benchmark excludes dividends while Vusion's prices include them. This doesn't matter for beta and correlation, but any future comparison of *returns* against the index (e.g. alpha) would need a total return benchmark.
 - Annualising volatility with √252 assumes daily returns are independent, which fat tails and volatility clustering break.
