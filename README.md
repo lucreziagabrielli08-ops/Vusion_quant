@@ -2,7 +2,7 @@
 
 A quantitative risk profile of **Vusion** (Euronext Paris: `VU.PA`) against the **CAC 40 Gross Total Return** index, over the last 3 years of daily data.
 
-Built in Python with NumPy as a personal project stemed from a team equity pitch on Vusion (Strand Global Investment Academy stock pitch competition, King's College London, November 2026, 3rd place).
+Built in Python with NumPy as a personal project stemmed from a team equity pitch on Vusion (Strand Global Investment Academy stock pitch competition, King's College London, November 2026, 3rd place).
 
 ## What it measures
 
