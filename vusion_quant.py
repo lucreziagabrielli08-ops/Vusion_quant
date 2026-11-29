@@ -1,5 +1,5 @@
 """
-Quant profile of Vusion (Euronext Paris: VU.PA) vs the CAC 40 Gross Total Return index.
+Quant profile of Vusion (Euronext Paris: VU.PA) vs the CAC 40 index.
 
 Setup (once, in a terminal):   pip install -r requirements.txt
 Run:                           python vusion_quant.py
@@ -9,7 +9,7 @@ import pandas as pd
 import yfinance as yf
 
 TICKER = "VU.PA"
-INDEX = "PX1GR"       # CAC 40 Gross Total Return (dividends reinvested). Fallback: "^FCHI" (price-only CAC 40)
+INDEX = "^FCHI"       # CAC 40 price index (Yahoo has no total return version)
 YEARS = 3
 DAYS_PER_YEAR = 252
 RF_ANNUAL = 0.0284    # risk-free rate: German 3-month Bubill, secondary-market yield, 27 Nov 2026

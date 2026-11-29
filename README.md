@@ -1,6 +1,6 @@
 # Vusion_quant
 
-A quantitative risk profile of **Vusion** (Euronext Paris: `VU.PA`) against the **CAC 40 Gross Total Return** index, over the last 3 years of daily data.
+A quantitative risk profile of **Vusion** (Euronext Paris: `VU.PA`) against the **CAC 40** index (`^FCHI`), over the last 3 years of daily data.
 
 Built in Python with NumPy as a personal project stemmed from a team equity pitch on Vusion (Strand Global Investment Academy stock pitch competition, King's College London, November 2026, 3rd place).
 
@@ -42,7 +42,7 @@ Built in Python with NumPy as a personal project stemmed from a team equity pitc
 ## Method
 
 - **Prices:** daily closes adjusted for dividends and splits (`auto_adjust=True`), so returns include dividends.
-- **Benchmark:** the CAC 40 *Gross Total Return* index, which also includes reinvested dividends. Comparing like with like avoids flattering the stock against a price-only index.
+- **Benchmark:** the CAC 40 price index (`^FCHI`). The Gross Total Return version (PX1GR) isn't available on Yahoo Finance. The index enters only the beta and correlation, which depend on day-to-day co-movement and are barely affected by dividends.
 - **Alignment:** the stock and index are matched **by date**, keeping only days when both traded. Each stock return is then compared with the index return from the same day.
 - **Returns:** simple daily returns, `P_t / P_{t-1} − 1`. Annual return is the compounded (geometric) average.
 - **Sharpe ratio:** `mean(r − r_f) / std(r − r_f) × √252`, using daily excess returns over a **German 3-month Bubill** yield of 2.84% (secondary-market close, 27 Nov 2026), converted to a daily rate. A short-dated bill is used rather than the 10-year Bund, because the Sharpe ratio needs a short-horizon riskless return, and longer bonds carry interest-rate risk and a term premium.
@@ -52,6 +52,7 @@ Built in Python with NumPy as a personal project stemmed from a team equity pitc
 
 - Three years is a short window, and beta estimated from one period can shift a lot in the next.
 - The risk-free rate is a single snapshot: the 3-month Bubill yield on 27 Nov 2026 (2.84%), held constant across all three years. Euro short-term rates moved a lot over that period (the ECB deposit rate fell from 4% to 2% between June 2024 and June 2025, then rose to 2.5% by September 2026). Subtracting each day's own Bubill yield (or the daily €STR) would be more accurate. Because rates were higher than 2.84% for much of 2024, the reported Sharpe ratio is likely slightly overstated.
+- The benchmark excludes dividends while Vusion's prices include them. This doesn't matter for beta and correlation, but any future comparison of *returns* against the index (e.g. alpha) would need a total return benchmark.
 - Annualising volatility with √252 assumes daily returns are independent, which fat tails and volatility clustering break.
 - The results are historical and descriptive. They are not a forecast or investment advice.
 
