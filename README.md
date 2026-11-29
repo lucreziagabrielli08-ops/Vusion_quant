@@ -20,24 +20,24 @@ Built in Python with NumPy as a personal project stemmed from a team equity pitc
 
 ## Results
 
-<!-- Paste the output of `python vusion_quant.py` here, with the date you ran it. -->
+Daily data, 767 common trading days (about 3 years to 27 Nov 2026).
 
 | Metric | Vusion |
 |---|---|
-| Total return | |
-| Annual return (compounded) | |
-| Annual volatility | |
-| Volatility, last 30 days | |
-| Sharpe ratio (rf 2.84%) | |
-| Max drawdown | |
-| Beta vs CAC 40 | |
-| Correlation vs CAC 40 | |
-| Worst day | |
-| Best day | |
-| Skew | |
-| Excess kurtosis | |
+| Total return | 66.4% |
+| Annual return (compounded) | 18.2% |
+| Annual volatility | 50.3% |
+| Volatility, last 30 days | 53.0% |
+| Sharpe ratio (rf 2.84%) | 0.52 |
+| Max drawdown | −63.2% |
+| Beta vs CAC 40 | 0.82 |
+| Correlation vs CAC 40 | 0.23 |
+| Worst day | −12.0% |
+| Best day | +24.0% |
+| Skew | 1.16 |
+| Excess kurtosis | 7.9 |
 
-*Data: Yahoo Finance via `yfinance`, run on DD Month 2026.*
+*Data: Yahoo Finance via `yfinance`, run on 29 November 2026.*
 
 ## Method
 
