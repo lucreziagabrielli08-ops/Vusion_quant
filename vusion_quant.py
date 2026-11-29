@@ -36,7 +36,7 @@ def align(stock, index):
 def max_drawdown(prices):
     running_peak = np.maximum.accumulate(prices)   # highest price so far, day by day
     drawdowns = prices / running_peak - 1          # % below that peak
-    return drawdowns.min()
+    return drawdowns.min()                         # min = most negative value = max drawdown
 
 
 def analyse(stock, index):
