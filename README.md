@@ -60,7 +60,7 @@ Over 3- and 5-year windows of daily data up to 27 Nov 2026.
   | This script, 3 years of daily data | 0.82 |
   | This script, 5 years of daily data | 0.84 |
 
-Bloomberg's 0.78 is consistent with a raw beta of 0.67 after the Blume adjustment. The 1.2 therefore appears conservative: in WACC a higher beta means a higher cost of equity and a lower valuation.
+  Bloomberg's 0.78 is consistent with a raw beta of 0.67 after the Blume adjustment. The 1.2 therefore appears conservative: in WACC a higher beta means a higher cost of equity and a lower valuation.
 - **One day can rewrite the tail statistics.** The 5-year window includes 23 June 2023, when the stock fell 58.3% after a short-seller report. That single day lifts excess kurtosis from 7.9 to 55.5 and flips skew from +1.16 to −1.27, while beta barely moves (0.82 → 0.84). The fat tails are clear in both windows, but the sign and size of skew and kurtosis depend on a handful of extreme days.
 - **Severe drawdowns recur.** The stock compounded about 18% a year in both windows, but fell 63% from an all-time high in June 2025 to €99.95 on 30 March 2026, a fall that coincided with heavy short-seller positioning, analyst target cuts, and concerns over US rollout timing and tariffs. It had also fallen about 60% in 2023. Two falls of this size in three years suggest they are a feature of the stock, not a one-off.
 - **The Sharpe ratio is not statistically significant.** 0.52 over 3 years and 0.56 over 5, but with standard errors of about 0.61 and 0.48, neither window can separate a genuine risk premium from luck.
